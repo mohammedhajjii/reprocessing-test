@@ -1,0 +1,35 @@
+name: message-producer
+
+
+
+services:
+
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: always
+    env_file:
+      - ./mysql.env
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+
+  solace:
+    image: solace/solace-pubsub-standard:latest
+    container_name: solace-broker
+    shm_size: '2g'
+    env_file:
+      - ./solace.env
+    ports:
+      - '55555:55555' # SMF
+      - '8080:8080'   # Web UI
+
+    volumes:
+      - 'solace_storage:/usr/sw/var/lib/solace/di'
+    restart: unless-stopped
+
+volumes:
+  solace_storage:
+  mysql_data:

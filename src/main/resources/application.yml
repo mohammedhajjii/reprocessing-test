@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: producer-simulator
+  cloud:
+    function:
+      definition: newRandomValue;newRandomValueConsumer
+    stream:
+      bindings:
+        newRandomValue-out-0:
+          destination: test.Q
+        newRandomValueConsumer-in-0:
+          destination: test.Q
+  integration:
+    poller:
+      fixed-delay: 5000
+      initial-delay: 1000
+      max-messages-per-poll: 1
+
+
+server:
+  port: 9090
+
